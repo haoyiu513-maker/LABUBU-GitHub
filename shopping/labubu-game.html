@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Labubu 搶購大作戰 · 一喵變貓入手記</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<script>if(new URLSearchParams(location.search).get('embed')==='phone')document.documentElement.classList.add('phone-embed');</script>
+<style>
+  /* ============ 基礎 ============ */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --red: #FF4D55;
+    --red-dark: #C91F28;
+    --pink: #FFD6DE;
+    --pink-soft: #FFF1F3;
+    --cream: #FFF6EC;
+    --ink: #2B2622;
+    --ink-soft: #7A6F66;
+    --line: #EBDFD5;
+    --card: #FFFFFF;
+    --mint: #BDEBD4;
+    --yellow: #FFE9A8;
+    --blue: #CDE7FF;
+    --orange: #F5A623;
+  }
+  html, body { height: 100%; }
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: var(--cream); color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 24px 16px;
+    background-image:
+      radial-gradient(#F3D9C8 2.2px, transparent 2.6px),
+      radial-gradient(#FFE3E8 2.2px, transparent 2.6px);
+    background-size: 46px 46px; background-position: 0 0, 23px 23px;
+  }
+
+  /* ============ 手機外框 ============ */
+  .phone {
+    width: 100%; max-width: 400px; background: var(--card);
+    border: 3px solid var(--ink); border-radius: 34px;
+    box-shadow: 10px 12px 0 rgba(43,38,34,0.14);
+    overflow: hidden; position: relative;
+  }
+  .statusbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 22px 4px; font-size: 13px; font-weight: 700; }
+  .statusbar .dots { letter-spacing: 2px; }
+  .screen { padding: 10px 22px 28px; min-height: 640px; display: flex; flex-direction: column; }
+
+  /* ============ 通用元件 ============ */
+  .mascot { display: flex; justify-content: center; margin: 8px 0 16px; animation: bob 2.4s ease-in-out infinite; }
+  .mascot img { width: 150px; height: 150px; object-fit: cover; border-radius: 28px; border: 2.5px solid var(--ink); }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  .title { font-size: 25px; font-weight: 900; text-align: center; line-height: 1.45; margin-bottom: 12px; }
+  .title .hl { color: var(--red); }
+  .story { font-size: 15px; line-height: 1.85; color: var(--ink-soft); text-align: center; margin-bottom: 22px; }
+  .narration { background: #fff; border: 2.5px solid var(--ink); border-radius: 20px; padding: 16px 18px; font-size: 14.5px; line-height: 1.85; color: var(--ink); margin-bottom: 20px; box-shadow: 4px 4px 0 var(--ink); }
+  .narration .who { display: block; font-weight: 900; color: var(--red); font-size: 12px; margin-bottom: 6px; letter-spacing: 1px; }
+  .btn {
+    display: block; width: 100%; border: 2.5px solid var(--ink); cursor: pointer;
+    font-family: inherit; font-size: 16px; font-weight: 900; letter-spacing: 1px;
+    padding: 15px 18px; border-radius: 18px; box-shadow: 4px 4px 0 var(--ink);
+    transition: transform .1s ease, box-shadow .1s ease;
+  }
+  .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+  .btn-primary { background: var(--red); color: #fff; }
+  .btn-ghost { background: #fff; color: var(--red-dark); }
+  .btn-mint { background: var(--mint); color: #1E5C43; }
+  .btn + .btn { margin-top: 12px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--yellow); color: var(--ink);
+    font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--ink);
+  }
+  .center { text-align: center; }
+  .mt-auto { margin-top: auto; }
+
+  /* ============ 選項卡片 ============ */
+  .choices { display: flex; flex-direction: column; gap: 16px; margin-top: 6px; }
+  .choice {
+    display: flex; gap: 16px; align-items: center;
+    background: var(--card); border: 2.5px solid var(--ink); border-radius: 24px;
+    padding: 18px; cursor: pointer; box-shadow: 5px 5px 0 var(--ink);
+    transition: transform .12s ease, box-shadow .12s ease;
+    text-align: left; font-family: inherit; width: 100%;
+  }
+  .choice:hover { transform: translateY(-3px); box-shadow: 7px 8px 0 var(--ink); }
+  .choice .icon {
+    width: 60px; height: 60px; border-radius: 20px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    border: 2.5px solid var(--ink); overflow: hidden;
+  }
+  .choice .icon img { width: 46px; height: 46px; object-fit: cover; border-radius: 14px; }
+  .choice.offline .icon img { object-fit: contain; padding: 3px; }
+  .choice.online .icon { background: var(--pink-soft); }
+  .choice.offline .icon { background: #EAF6F0; }
+  .choice .ct h3 { font-size: 16px; font-weight: 900; margin-bottom: 4px; }
+  .choice .ct p { font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
+
+  /* ============ 通知卡片 ============ */
+  .notice { background: #fff; border: 2.5px solid var(--ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--ink); overflow: hidden; margin-bottom: 20px; }
+  .notice-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 2px solid var(--line); }
+  .notice-head .logo { width: 34px; height: 34px; border-radius: 50%; background: var(--pink-soft); display: flex; align-items: center; justify-content: center; border: 2px solid var(--ink); overflow: hidden; }
+  .notice-head .logo img { width: 28px; height: 28px; object-fit: cover; border-radius: 50%; }
+  .notice-head .meta { flex: 1; }
+  .notice-head .meta b { font-size: 14px; }
+  .notice-head .meta span { display: block; font-size: 11px; color: var(--ink-soft); }
+  .notice-body { padding: 14px 16px; }
+  .notice-body .label { font-size: 12px; color: var(--ink-soft); margin-bottom: 4px; }
+  .notice-body .goods { font-size: 15px; font-weight: 700; margin-bottom: 8px; line-height: 1.6; }
+  .notice-body .tip { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .notice-foot { display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; border-top: 2px solid var(--line); font-size: 14px; color: var(--ink-soft); }
+
+  /* ============ 小程序 / 訂單頁 ============ */
+  .mp-nav { display: flex; align-items: center; justify-content: center; position: relative; padding: 6px 0 14px; font-size: 18px; font-weight: 900; }
+  .mp-nav .back { position: absolute; left: 0; font-size: 22px; }
+  .product-card { background: var(--pink-soft); border: 2.5px solid var(--ink); border-radius: 22px; padding: 18px; margin-bottom: 16px; }
+  .product-img { height: 150px; border-radius: 18px; background: #fff; border: 2px dashed var(--line); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+  .product-img svg { width: 132px; height: auto; }
+  .product-card h3 { font-size: 16px; font-weight: 900; margin-bottom: 6px; line-height: 1.5; }
+  .product-card .sub { font-size: 13px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .product-card .styles { font-size: 11px; color: var(--ink-soft); line-height: 1.7; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-bottom: 12px; }
+  .price-row { display: flex; justify-content: space-between; align-items: baseline; }
+  .price { color: var(--red); font-size: 22px; font-weight: 900; }
+  .price small { font-size: 13px; font-weight: 500; }
+  .qty { color: var(--ink-soft); font-size: 14px; }
+
+  .order-block { border: 2px solid var(--line); border-radius: 20px; padding: 16px; margin-bottom: 14px; background: #fff; }
+  .order-block h4 { font-size: 15px; font-weight: 900; margin-bottom: 10px; }
+  .order-row { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; line-height: 2; color: var(--ink-soft); }
+  .order-row .val { color: var(--ink); text-align: right; }
+  .notice-line { font-size: 11px; color: var(--red-dark); line-height: 1.7; background: #FFF3F3; border: 2px solid var(--pink); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
+  .total-row { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 2px dashed var(--line); }
+  .total-row .lab { font-size: 14px; }
+  .total-row .total { color: var(--red); font-size: 20px; font-weight: 900; }
+  .retry-log { font-size: 12px; color: var(--ink-soft); text-align: center; margin-top: 10px; min-height: 18px; }
+
+  /* ============ 彈窗 ============ */
+  .overlay { position: absolute; inset: 0; background: rgba(43,38,34,0.55); display: flex; align-items: center; justify-content: center; padding: 32px; z-index: 20; }
+  .modal { background: #fff; border: 3px solid var(--ink); border-radius: 22px; padding: 28px 22px 22px; width: 100%; max-width: 300px; text-align: center; animation: pop .18s ease; box-shadow: 6px 6px 0 rgba(0,0,0,0.25); }
+  @keyframes pop { from { transform: scale(.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal p { font-size: 15px; line-height: 1.8; margin-bottom: 20px; }
+  .modal .btn { padding: 13px; border-radius: 14px; }
+
+  /* ============ 線下場景 ============ */
+  .scene-card { background: #fff; border: 2.5px solid var(--ink); border-radius: 24px; padding: 20px 16px; margin-bottom: 16px; box-shadow: 5px 5px 0 var(--ink); }
+  .storefront { text-align: center; }
+  .storefront .shop { font-size: 21px; font-weight: 900; margin-bottom: 4px; }
+  .storefront .addr { font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; }
+
+  .crowd-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .crowd-row img { width: 34px; height: 34px; object-fit: cover; border-radius: 10px; }
+  .queue-art { background: #fff; border: 2.5px solid var(--ink); border-radius: 18px; padding: 10px; display: flex; justify-content: center; }
+  .queue-art img { width: 100%; max-height: 190px; object-fit: contain; border-radius: 10px; }
+  .queue-art svg { width: 100%; height: auto; border-radius: 10px; }
+
+  /* ---------- 卡通 ROBO SHOP 抽盒機 ---------- */
+  .machine-cartoon { padding: 16px 14px; }
+  .m-topper { display: flex; justify-content: center; gap: 22px; align-items: flex-end; margin-bottom: -4px; position: relative; z-index: 2; }
+  .m-topper img { width: 42px; height: 42px; object-fit: cover; border-radius: 12px; }
+  .m-lights { position: absolute; right: 18px; top: 2px; display: flex; gap: 7px; }
+  .m-lights i { width: 13px; height: 13px; border-radius: 50%; background: var(--orange); border: 2px solid var(--ink); display: block; }
+  .m-sign { background: #fff; border: 2.5px solid var(--ink); border-radius: 14px; text-align: center; font-weight: 900; font-size: 18px; padding: 8px 6px; letter-spacing: 1px; position: relative; z-index: 1; }
+  .m-sign small { display: block; font-size: 9px; color: var(--ink-soft); letter-spacing: 3px; font-weight: 700; }
+  .m-body { display: flex; gap: 8px; background: var(--orange); border: 2.5px solid var(--ink); border-radius: 18px; padding: 12px 10px; margin-top: 10px; }
+  .m-window { flex: 1; background: #DCEEFF; border: 2.5px solid var(--ink); border-radius: 12px; position: relative; min-height: 184px; padding: 8px; }
+  .m-center { width: 68px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  .m-screen { width: 100%; background: var(--ink); border-radius: 10px; padding: 7px; }
+  .m-screen .screen-inner { background: var(--mint); border-radius: 6px; height: 72px; display: flex; align-items: center; justify-content: center; }
+  .m-screen .screen-inner img { width: 34px; height: 34px; object-fit: cover; border-radius: 10px; }
+  .m-slot { width: 100%; height: 16px; background: #7A6F66; border: 2px solid var(--ink); border-radius: 6px; }
+  .m-scanner { width: 42px; height: 30px; background: var(--ink); border-radius: 8px; }
+  .box-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .box-grid i { aspect-ratio: 1; border-radius: 5px; border: 1.5px solid var(--ink); display: block; }
+  .shelf-dolls { display: flex; flex-direction: column; gap: 12px; align-items: center; padding-top: 2px; }
+  .shelf-dolls svg { width: 30px; height: 34px; }
+  .stamp { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: rgba(255,255,255,0.25); }
+  .stamp span { background: #fff; border: 2.5px solid var(--red); color: var(--red-dark); font-weight: 900; font-size: 13px; border-radius: 12px; padding: 6px 12px; transform: rotate(-8deg); }
+  .machine-cartoon .m-note { text-align: center; font-size: 12px; color: var(--ink-soft); margin-top: 12px; }
+
+  /* ---------- 卡通門店 + 排隊欄杆 ---------- */
+  .store-cartoon { border: 2.5px solid var(--ink); border-radius: 20px; overflow: hidden; margin-bottom: 14px; background: var(--pink-soft); }
+  .store-cartoon svg { width: 100%; display: block; }
+  .barrier { display: flex; align-items: center; margin: 4px 0 12px; }
+  .barrier .post { width: 10px; height: 34px; background: var(--ink); border-radius: 4px; flex-shrink: 0; }
+  .barrier .rope { flex: 1; border-top: 3px dashed var(--red); margin: 0 5px; }
+
+  /* 門店貨架 + 價錢牌 */
+  .shelf { background: var(--pink-soft); border: 2.5px solid var(--ink); border-radius: 20px; padding: 14px; margin-bottom: 14px; }
+  .shelf .dolls { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .shelf .dolls svg { width: 48px; height: 56px; }
+  .tag-card { background: #fff; border: 2.5px solid var(--ink); border-radius: 16px; padding: 14px; }
+  .tag-card .tag-name { font-size: 12px; color: var(--ink); line-height: 1.6; margin-bottom: 8px; }
+  .tag-card .tag-price { font-size: 28px; font-weight: 900; letter-spacing: 1px; margin-bottom: 6px; }
+  .tag-card .tag-price small { font-size: 14px; }
+  .tag-card .tag-restock { display: inline-block; color: var(--red-dark); font-weight: 900; font-size: 13px; border: 2px solid var(--red); border-radius: 10px; padding: 4px 12px; background: #FFF3F3; }
+  .tag-card .tag-barcode { margin-top: 10px; height: 22px; background: repeating-linear-gradient(90deg, #2B2622 0 2px, transparent 2px 5px); opacity: .7; border-radius: 3px; }
+
+  /* 排隊 */
+  .queue-info { text-align: center; margin: 14px 0 10px; }
+  .queue-info .num { font-size: 32px; font-weight: 900; color: var(--red); }
+  .queue-info .lab { font-size: 13px; color: var(--ink-soft); }
+  .auto-badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; font-weight: 700; color: #1E5C43; background: var(--mint); border: 2px solid var(--ink); border-radius: 999px; padding: 4px 12px; }
+  .auto-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #1E5C43; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+  .progress { height: 14px; background: var(--pink-soft); border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; margin: 12px 0 18px; }
+  .progress i { display: block; height: 100%; background: var(--red); border-radius: 999px; transition: width .4s ease; }
+  .you-row { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 10px; }
+  .you-row img { width: 44px; height: 44px; object-fit: cover; border-radius: 12px; }
+  .you-row span { font-size: 12px; color: var(--ink-soft); }
+
+  /* ============ 結局 ============ */
+  .ending-tag { align-self: center; padding: 7px 18px; border-radius: 999px; font-size: 13px; font-weight: 900; margin-bottom: 14px; border: 2.5px solid var(--ink); }
+  .ending-tag.win { background: var(--mint); color: #1E5C43; }
+  .ending-tag.lose { background: var(--pink-soft); color: var(--red-dark); }
+  .dialog { background: #fff; border: 2.5px solid var(--ink); border-radius: 20px; padding: 18px; font-size: 14px; line-height: 1.8; margin: 10px 0 18px; }
+  .dialog .who { font-weight: 900; color: var(--red); margin-bottom: 4px; }
+  .order-done { background: var(--pink-soft); border: 2px solid var(--pink); border-radius: 20px; padding: 16px; margin: 12px 0 18px; }
+  .order-done .ok { display: flex; align-items: center; gap: 8px; font-weight: 900; margin-bottom: 10px; color: #1E5C43; }
+
+  /* ============ 彩帶 ============ */
+  .confetti { position: absolute; top: -12px; width: 9px; height: 15px; z-index: 15; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(660px) rotate(540deg); opacity: .2; } }
+
+  .footnote { margin-top: 18px; font-size: 11px; color: #C4B8AE; text-align: center; }
+
+  /* Embedded portrait viewport: scroll the screen, not the whole phone. */
+  html.phone-embed, html.phone-embed body { width:100%;height:100%;min-height:0;overflow:hidden;overscroll-behavior:none; }
+  .phone-embed body { display:block;padding:0;background:#fff;background-image:none; }
+  .phone-embed .phone { width:100%;max-width:none;height:100%;border:0;border-radius:0;box-shadow:none;display:flex;flex-direction:column;overflow:hidden; }
+  .phone-embed .statusbar { flex:none;padding:10px 17px 5px;background:#fff; }
+  .phone-embed .screen { flex:1 1 0;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;padding:9px 17px 24px;scrollbar-width:thin; }
+  .phone-embed .screen > * { flex-shrink:0; }
+  .phone-embed .screen[data-route="online-order"] > .btn-primary:last-of-type { position:sticky;bottom:5px;margin-top:10px;z-index:2; }
+  .phone-embed .overlay { position:absolute;inset:0;padding:18px; }
+  .phone-embed .modal { max-height:100%;overflow:auto; }
+  .phone-embed .screen[aria-hidden="true"] { pointer-events:none; }
+  @media(max-width:350px){.phone-embed .screen{padding-inline:12px}.phone-embed .choice{padding:12px;gap:10px}.phone-embed .choice .icon{width:48px;height:48px}.phone-embed .choice .icon img{width:36px;height:36px}.phone-embed .title{font-size:22px}.phone-embed .order-block{padding:12px}}
+  @media(prefers-reduced-motion:reduce){.phone-embed .mascot,.phone-embed .confetti,.phone-embed .auto-badge .dot{animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="phone" id="phone">
+  <div class="statusbar">
+    <span>下午 3:59</span>
+    <span class="dots">•••</span>
+  </div>
+  <div class="screen" id="app"></div>
+</div>
+
+<script>
+/* ================= 狀態 ================= */
+const BOX_COLORS = ['#FFD6DE', '#CDE7FF', '#BDEBD4', '#FFE9A8', '#E8D5C2', '#F7C6D3'];
+
+const state = {
+  route: 'home',
+  retries: 0,
+  queueLeft: 10,
+  modalMsg: '',
+  modalShow: false,
+  timer: null,
+};
+
+const FAIL_MSGS = [
+  '抱歉，當前排隊人數太多啦，請稍後重試',
+  '活動太火爆啦，稍後重試',
+  '前方人潮擁擠，正在為你排隊…',
+];
+
+/* ================= 圖片素材（用戶提供原圖） ================= */
+const LABUBU_IMG = 'assets/labubu-pink.jpeg';
+const POPMART_IMG = 'assets/popmart-logo.png';
+const STORE_IMG = 'assets/storefront.jpeg';
+const MASK = '#FBEBDD';
+
+function labubuImg() {
+  return `<img class="labubu-img" src="${LABUBU_IMG}" alt="Labubu">`;
+}
+function imgTag(url, alt) {
+  return `<img src="${url}" alt="${alt}">`;
+}
+
+/* 卡通盲盒包裝盒 */
+function boxSVG() {
+  return `
+  <svg viewBox="0 0 150 130" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, sans-serif">
+    <path d="M25 58 L125 58 L119 116 L31 116 Z" fill="#F3E3D3" stroke="#2B2622" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M25 58 L125 58 L115 42 L35 42 Z" fill="#E8D5C2" stroke="#2B2622" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M60 26 L54 8 L70 18 Z" fill="#2B2622" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M90 26 L96 8 L80 18 Z" fill="#2B2622" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="75" cy="36" r="19" fill="#2B2622" stroke="#2B2622" stroke-width="2.5"/>
+    <ellipse cx="75" cy="39" rx="12" ry="10" fill="${MASK}"/>
+    <ellipse cx="68" cy="35" rx="2.8" ry="3.6" fill="#4A2E2A"/>
+    <ellipse cx="82" cy="35" rx="2.8" ry="3.6" fill="#4A2E2A"/>
+    <circle cx="69" cy="33.8" r="0.9" fill="#fff"/>
+    <circle cx="83" cy="33.8" r="0.9" fill="#fff"/>
+    <ellipse cx="75" cy="41" rx="2" ry="1.5" fill="#3A2A2A"/>
+    <path d="M70 45 Q75 48 80 45 L80 46.8 Q75 49.5 70 46.8 Z" fill="#fff" stroke="#3A2A2A" stroke-width="1.2"/>
+    <circle cx="45" cy="80" r="7" fill="#fff" stroke="#3A2A2A" stroke-width="1.5"/>
+    <circle cx="65" cy="80" r="7" fill="#F7C6D3" stroke="#3A2A2A" stroke-width="1.5"/>
+    <circle cx="85" cy="80" r="7" fill="#B98A5E" stroke="#3A2A2A" stroke-width="1.5"/>
+    <circle cx="105" cy="80" r="7" fill="#E7EFC8" stroke="#3A2A2A" stroke-width="1.5"/>
+    <circle cx="45" cy="78" r="1.6" fill="#2B2B2B"/><circle cx="65" cy="78" r="1.6" fill="#2B2B2B"/>
+    <circle cx="85" cy="78" r="1.6" fill="#2B2B2B"/><circle cx="105" cy="78" r="1.6" fill="#2B2B2B"/>
+    <text x="75" y="106" text-anchor="middle" font-size="10" font-weight="900" fill="#2B2622">THE MONSTERS</text>
+  </svg>`;
+}
+
+/* 貨架小貓玩偶（對齊全款展示毛色） */
+function dollSVG(fur) {
+  return `
+  <svg viewBox="0 0 60 70" xmlns="http://www.w3.org/2000/svg">
+    <path d="M14 22 L10 6 L24 14 Z" fill="${fur}" stroke="#3A2A2A" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M46 22 L50 6 L36 14 Z" fill="${fur}" stroke="#3A2A2A" stroke-width="2" stroke-linejoin="round"/>
+    <ellipse cx="30" cy="40" rx="20" ry="24" fill="${fur}" stroke="#3A2A2A" stroke-width="2"/>
+    <circle cx="23" cy="36" r="3.4" fill="#2B2B2B"/>
+    <circle cx="37" cy="36" r="3.4" fill="#2B2B2B"/>
+    <ellipse cx="30" cy="43" rx="2.6" ry="2" fill="#3A2A2A"/>
+    <path d="M26 48 Q30 51 34 48" stroke="#3A2A2A" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+
+/* 卡通門店 SVG（對照黃框玻璃門店實照） */
+function storefrontSVG() {
+  const shelfDoll = (cx, cy, fill) => `
+    <circle cx="${cx}" cy="${cy}" r="6" fill="${fill}" stroke="#3A2A2A" stroke-width="1.4"/>
+    <circle cx="${cx - 2}" cy="${cy - 1}" r="1" fill="#2B2B2B"/>
+    <circle cx="${cx + 2}" cy="${cy - 1}" r="1" fill="#2B2B2B"/>`;
+  return `
+  <svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, sans-serif">
+    <rect x="0" y="0" width="320" height="170" fill="#FFF6EC"/>
+    <rect x="10" y="14" width="300" height="140" rx="10" fill="#FFC93C" stroke="#2B2622" stroke-width="3"/>
+    <rect x="20" y="24" width="280" height="128" rx="6" fill="#DCEEFF" stroke="#2B2622" stroke-width="2"/>
+    <rect x="20" y="24" width="280" height="30" fill="#FFE9A8" stroke="#2B2622" stroke-width="2"/>
+    <text x="160" y="45" text-anchor="middle" font-size="18" font-weight="900" fill="#fff" stroke="#2B2622" stroke-width="0.6">POP MART</text>
+    <rect x="30" y="64" width="110" height="80" rx="5" fill="#fff" stroke="#2B2622" stroke-width="2"/>
+    <line x1="30" y1="90" x2="140" y2="90" stroke="#2B2622" stroke-width="1.5"/>
+    <line x1="30" y1="116" x2="140" y2="116" stroke="#2B2622" stroke-width="1.5"/>
+    ${shelfDoll(45, 82, '#F7A8C4')}
+    ${shelfDoll(70, 82, '#FBEBDD')}
+    ${shelfDoll(95, 82, '#B98A5E')}
+    ${shelfDoll(120, 82, '#F7C6D3')}
+    ${shelfDoll(45, 108, '#FBEBDD')}
+    ${shelfDoll(70, 108, '#F7A8C4')}
+    ${shelfDoll(95, 108, '#E7EFC8')}
+    ${shelfDoll(120, 108, '#C9C2BC')}
+    <rect x="150" y="64" width="140" height="80" rx="5" fill="#FFEFE3" stroke="#2B2622" stroke-width="2"/>
+    <circle cx="220" cy="104" r="20" fill="#F7C6D3" stroke="#2B2622" stroke-width="1.5"/>
+    <path d="M220 84 L220 124 M200 104 L240 104 M206 90 L234 118 M234 90 L206 118" stroke="#2B2622" stroke-width="1.2" opacity=".5"/>
+    <circle cx="220" cy="104" r="10" fill="${MASK}" stroke="#2B2622" stroke-width="1.6"/>
+    <circle cx="216" cy="102" r="1.6" fill="#2B2B2B"/>
+    <circle cx="224" cy="102" r="1.6" fill="#2B2B2B"/>
+    <path d="M216 108 Q220 111 224 108" stroke="#3A2A2A" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+
+/* 卡通排隊人龍（對照門口長龍實照：欄杆 + 一排顧客 + 黃色霓虹門店） */
+function queueSceneSVG() {
+  const people = [
+    {x:26,  shirt:'#2B2622', hair:'#2B2622', skin:'#E8C9B0'},
+    {x:58,  shirt:'#FFFFFF', hair:'#3A2A2A', skin:'#F3D3BE'},
+    {x:90,  shirt:'#F7C6D3', hair:'#2B2622', skin:'#E8C9B0'},
+    {x:122, shirt:'#3A2A2A', hair:'#5A3A2A', skin:'#F3D3BE'},
+    {x:154, shirt:'#FFD6DE', hair:'#2B2622', skin:'#E8C9B0'},
+    {x:186, shirt:'#CDE7FF', hair:'#3A2A2A', skin:'#F3D3BE'},
+    {x:218, shirt:'#F5A623', hair:'#2B2622', skin:'#E8C9B0'},
+    {x:250, shirt:'#BDEBD4', hair:'#5A3A2A', skin:'#F3D3BE'},
+    {x:282, shirt:'#8A6A4A', hair:'#2B2622', skin:'#E8C9B0'},
+  ];
+  const person = p => `
+    <rect x="${p.x - 11}" y="116" width="22" height="36" rx="8" fill="${p.shirt}" stroke="#2B2622" stroke-width="1.6"/>
+    <circle cx="${p.x}" cy="106" r="9" fill="${p.skin}" stroke="#2B2622" stroke-width="1.6"/>
+    <path d="M${p.x - 9} 105 Q${p.x} 95 ${p.x + 9} 105 L${p.x + 9} 101 Q${p.x} 91 ${p.x - 9} 101 Z" fill="${p.hair}"/>`;
+  const posts = [22, 92, 162, 232, 298].map(x =>
+    `<rect x="${x - 3}" y="102" width="6" height="48" fill="#2B2622" rx="2"/>`).join('');
+  return `
+  <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, sans-serif">
+    <rect x="0" y="0" width="320" height="180" fill="#F2EFEA"/>
+    <rect x="0" y="122" width="320" height="58" fill="#E8D9C8"/>
+    <rect x="118" y="24" width="184" height="30" rx="4" fill="#FFC93C" stroke="#2B2622" stroke-width="2"/>
+    <text x="210" y="45" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" stroke="#2B2622" stroke-width="0.5">POP MART</text>
+    <rect x="128" y="56" width="164" height="42" rx="4" fill="#FFEFE3" stroke="#2B2622" stroke-width="2"/>
+    <rect x="138" y="70" width="52" height="20" rx="3" fill="#F7C6D3" stroke="#2B2622" stroke-width="1.2"/>
+    <circle cx="148" cy="78" r="4" fill="#FBEBDD" stroke="#3A2A2A" stroke-width="1"/>
+    <circle cx="162" cy="78" r="4" fill="#F7A8C4" stroke="#3A2A2A" stroke-width="1"/>
+    <circle cx="176" cy="78" r="4" fill="#B98A5E" stroke="#3A2A2A" stroke-width="1"/>
+    ${people.map(person).join('')}
+    <line x1="16" y1="110" x2="304" y2="110" stroke="#2B2622" stroke-width="3"/>
+    <line x1="16" y1="130" x2="304" y2="130" stroke="#2B2622" stroke-width="3"/>
+    ${posts}
+  </svg>`;
+}
+
+/* ================= 路由渲染 ================= */
+const app = document.getElementById('app');
+const embedded = document.documentElement.classList.contains('phone-embed');
+let previousRoute = null, embedPaused = false;
+
+
+function render() {
+  const routeChanged = previousRoute !== state.route;
+  const oldScroll = app.scrollTop;
+  if(embedded) document.querySelector('#phone > .overlay')?.remove();
+  document.querySelectorAll('.confetti').forEach(c => c.remove());
+  switch (state.route) {
+    case 'home':           renderHome(); break;
+    case 'online-notice':  renderOnlineNotice(); break;
+    case 'online-mp':      renderOnlineMP(); break;
+    case 'online-order':   renderOnlineOrder(); break;
+    case 'online-win':     renderOnlineWin(); break;
+    case 'offline-store':  renderOfflineStore(); break;
+    case 'offline-machine':renderOfflineMachine(); break;
+    case 'offline-inside': renderOfflineInside(); break;
+    case 'offline-queue':  renderOfflineQueue(); break;
+    case 'offline-lose':   renderOfflineLose(); break;
+  }
+  if(embedded){
+    app.dataset.route=state.route;
+    const overlay=app.querySelector('.overlay');
+    if(overlay)document.getElementById('phone').appendChild(overlay);
+    app.inert=Boolean(overlay);
+    if(overlay){app.setAttribute('aria-hidden','true');overlay.querySelector('button')?.focus({preventScroll:true});}
+    else app.removeAttribute('aria-hidden');
+    app.scrollTop=routeChanged?0:oldScroll;
+  }
+  previousRoute=state.route;
+}
+
+/* ---------- 起始頁 ---------- */
+function renderHome() {
+  app.innerHTML = `
+    <div class="mascot">${labubuImg()}</div>
+    <h1 class="title">Labubu 搶購大作戰<br><span class="hl">一喵變貓入手記</span></h1>
+    <div class="narration">我是個資深 Labubu 粉絲。今天 THE MONSTERS「一喵變貓」系列終於開賣，我盯了好久，這次無論如何都想把它帶回家——先想想，要用什麼方式入手？</div>
+    <div class="choices">
+      <button class="choice online" onclick="goOnlineNotice()">
+        <div class="icon">${imgTag(POPMART_IMG, 'POP MART')}</div>
+        <div class="ct"><h3>選項一：線上購買</h3><p>蹲官方小程序，拼手速、拼耐心，反覆排隊搶購</p></div>
+      </button>
+      <button class="choice offline" onclick="goOfflineStore()">
+        <div class="icon">${imgTag(STORE_IMG, '門店')}</div>
+        <div class="ct"><h3>選項二：線下購買</h3><p>直接衝門店，面對滿滿人潮，看看能不能撿到現貨</p></div>
+      </button>
+    </div>
+    <p class="footnote">一個關於排隊、運氣與執著的小遊戲</p>`;
+}
+
+/* ---------- 線上：到貨通知 ---------- */
+function renderOnlineNotice() {
+  app.innerHTML = `
+    <div class="center" style="margin: 12px 0 18px;"><span class="chip">線上購買 · 第 1 站</span></div>
+    <div class="notice">
+      <div class="notice-head">
+        <div class="logo">${labubuImg()}</div>
+        <div class="meta"><b>泡泡瑪特</b><span>昨天 10:10</span></div>
+        <span>•••</span>
+      </div>
+      <div class="notice-body">
+        <div class="label">商品到貨通知</div>
+        <div class="goods">商品名稱：THE MONSTERS 一喵變貓系列…</div>
+        <div class="tip">溫馨提示：您預約的商品到貨啦，快來搶購吧！</div>
+      </div>
+      <div class="notice-foot"><span>進入小程序查看</span><span>›</span></div>
+    </div>
+    <div class="narration">手機突然「咚」一聲，泡泡瑪特傳來到貨通知：我預約的一喵變貓系列補貨了。我二話不說，點進官方小程序。</div>
+    <button class="btn btn-primary mt-auto" onclick="goOnlineMP()">點進入小程序</button>`;
+}
+
+/* ---------- 線上：小程序首頁 ---------- */
+function renderOnlineMP() {
+  app.innerHTML = `
+    <div class="mp-nav"><span class="back">‹</span>泡泡瑪特小程序</div>
+    <div class="product-card">
+      <div class="product-img">${boxSVG()}</div>
+      <h3>THE MONSTERS 一喵變貓系列<br>搪膠毛絨掛件盲盒</h3>
+      <div class="styles">全款 9 款：三花貓 · 波斯貓 · 布偶貓 · 奶牛貓 · 草莓貓 · 抹茶貓 · 黑貓 · 虎斑貓 · 熊貓貓</div>
+      <div class="sub">經典盲盒 · 隨機發貨 · 不支持七天無理由退貨<br>本批次現貨有限，售完即止</div>
+      <div class="price-row">
+        <span class="price">¥129<small> / 件</small></span>
+        <span class="qty">數量 ×1</span>
+      </div>
+    </div>
+    <div class="narration">小程序裡擺著這次的盲盒包裝，全款一共有 9 款。我選好一件，準備進入結帳頁。</div>
+    <div class="order-block">
+      <div class="order-row"><span>配送方式</span><span class="val">門店自提</span></div>
+      <div class="order-row"><span>自提門店</span><span class="val">xxxxx</span></div>
+      <div class="order-row"><span>積分</span><span class="val">129 積分</span></div>
+    </div>
+    <button class="btn btn-primary mt-auto" onclick="goOnlineOrder()">立即搶購</button>`;
+}
+
+/* ---------- 線上：確認訂單 ---------- */
+function renderOnlineOrder() {
+  const log = state.retries === 0
+    ? '準備好了嗎？點擊支付開搶'
+    : `已被彈回 ${state.retries} 次……堅住，再試一次！`;
+  app.innerHTML = `
+    <div class="mp-nav"><span class="back">‹</span>確認訂單</div>
+    <div class="order-block">
+      <h4>自提門店：xxxxx</h4>
+      <div class="order-row"><span>門店地址</span><span class="val">xxxxx</span></div>
+      <div class="order-row"><span>配送方式</span><span class="val">門店自提</span></div>
+      <div class="order-row"><span>門店電話</span><span class="val">xxxxx</span></div>
+    </div>
+    <div class="order-block">
+      <div class="order-row"><span>商品</span><span class="val">一喵變貓系列 毛絨掛件 ×1</span></div>
+      <div class="order-row"><span>單價</span><span class="val">¥129.00</span></div>
+      <div class="order-row"><span>商品金額</span><span class="val">¥129.00</span></div>
+      <div class="order-row"><span>獲得積分</span><span class="val">129 積分</span></div>
+    </div>
+    <div class="notice-line">提示：盲盒商品隨機發貨，不支持七天無理由退貨。取貨核銷後需前往會員權益頁領取積分，有效期 30 天。</div>
+    <div class="total-row"><span class="lab">合計</span><span class="total">¥129.00</span></div>
+    <div class="narration">確認訂單頁跳了出來，門店資訊和金額都在上面。我深吸一口氣，準備按下支付。</div>
+    <div class="retry-log">${log}</div>
+    <button class="btn btn-primary mt-auto" onclick="tryPay()">確認信息並支付</button>
+    ${state.modalShow ? modalHTML() : ''}`;
+}
+
+function modalHTML() {
+  return `
+    <div class="overlay">
+      <div class="modal">
+        <p>${state.modalMsg}</p>
+        <button class="btn btn-primary" onclick="dismissModal()">我知道了</button>
+      </div>
+    </div>`;
+}
+
+/* ---------- 線上：成功結局 ---------- */
+function renderOnlineWin() {
+  app.innerHTML = `
+    <div class="center" style="margin-top: 8px;"><span class="ending-tag win">好結局 · 成功入手</span></div>
+    <div class="mascot">${labubuImg()}</div>
+    <div class="order-done">
+      <div class="ok">✅ 支付成功，訂單已確認</div>
+      <div class="order-row"><span>訂單號</span><span class="val">PM202612031290</span></div>
+      <div class="order-row"><span>商品</span><span class="val">一喵變貓系列 毛絨掛件 ×1</span></div>
+      <div class="order-row"><span>自提門店</span><span class="val">xxxxx</span></div>
+      <div class="order-row"><span>金額</span><span class="val">¥129.00</span></div>
+    </div>
+    <div class="narration">被排隊頁彈回 <b>${state.retries}</b> 次之後，我終於刷進支付頁，訂單確認成功——Labubu 終於要跟我回家了！</div>
+    <button class="btn btn-ghost mt-auto" onclick="restart()">再玩一次</button>`;
+  launchConfetti();
+}
+
+/* ---------- 線下：門口人潮 ---------- */
+function renderOfflineStore() {
+  app.innerHTML = `
+    <div class="center" style="margin: 12px 0 18px;"><span class="chip">線下購買 · 第 1 站</span></div>
+    <div class="scene-card storefront">
+      <div class="shop">POP MART 門店</div>
+      <div class="addr">門口超級多人，隊伍一路排到街角</div>
+      <div class="queue-art">${queueSceneSVG()}</div>
+    </div>
+    <div class="narration">我來到門店門口，這裡早已擠滿人，隊伍一路排到街角。我先繞去旁邊的 ROBO SHOP 抽盒機看看，還是直接進店？</div>
+    <button class="btn btn-primary" onclick="goMachine()">先去旁邊抽盒機看看</button>
+    <button class="btn btn-mint" onclick="goInside()">直接進門店逛逛</button>`;
+}
+
+/* ---------- 線下：卡通 ROBO SHOP 抽盒機 ---------- */
+function renderOfflineMachine() {
+  const boxes = Array.from({ length: 18 }, (_, i) =>
+    `<i style="background:${BOX_COLORS[i % BOX_COLORS.length]}"></i>`).join('');
+  const rightDolls = ['#FFF7EE', '#B98A5E', '#F7C6D3'].map(d => dollSVG(d)).join('');
+  app.innerHTML = `
+    <div class="center" style="margin: 12px 0 18px;"><span class="chip">旁邊的 ROBO SHOP 抽盒機</span></div>
+    <div class="scene-card machine-cartoon">
+      <div class="m-topper">
+        ${labubuImg()}
+        <div class="m-lights"><i></i><i></i><i></i></div>
+        ${labubuImg()}
+      </div>
+      <div class="m-sign">POP MART<small>ROBO SHOP</small></div>
+      <div class="m-body">
+        <div class="m-window">
+          <div class="box-grid">${boxes}</div>
+          <div class="stamp"><span>暫無現貨</span></div>
+        </div>
+        <div class="m-center">
+          <div class="m-screen"><div class="screen-inner">${labubuImg()}</div></div>
+          <div class="m-slot"></div>
+          <div class="m-scanner"></div>
+        </div>
+        <div class="m-window">
+          <div class="shelf-dolls">${rightDolls}</div>
+          <div class="stamp"><span>暫無現貨</span></div>
+        </div>
+      </div>
+      <div class="m-note">機器裡的盲盒與毛絨掛件，全部被掃空啦……</div>
+    </div>
+    <div class="narration">我走到抽盒機前貼著玻璃看——左邊的盲盒格、右邊的毛絨貨架，全部被掃空了。這邊也撿不到現貨，我只好走去門店隊尾。</div>
+    <button class="btn btn-primary mt-auto" onclick="goQueue()">回去排隊</button>`;
+}
+
+/* ---------- 線下：進門看到貨架 + 補貨中標價牌 ---------- */
+function renderOfflineInside() {
+  const furs = ['#E8B98A', '#FFF7EE', '#B98A5E', '#2B2622', '#F7C6D3', '#E7EFC8', '#2B2622', '#8A6A4A', '#F3E3D3'];
+  app.innerHTML = `
+    <div class="center" style="margin: 12px 0 18px;"><span class="chip">門店內 · 入口貨架</span></div>
+    <div class="scene-card">
+      <div class="shelf">
+        <div class="dolls">${furs.map(f => dollSVG(f)).join('')}</div>
+        <div class="tag-card">
+          <div class="tag-name">THE MONSTERS 一喵變貓系列<br>搪膠毛絨掛件盲盒</div>
+          <div class="tag-price">¥129<small>.00</small></div>
+          <span class="tag-restock">此商品補貨中…</span>
+          <div class="tag-barcode"></div>
+        </div>
+      </div>
+    </div>
+    <div class="narration">我走進門店，新作就放在入口最顯眼的貨架上。湊近一看，價錢牌卻寫著「此商品補貨中…」。我決定還是去隊伍那邊問問店員。</div>
+    <button class="btn btn-primary mt-auto" onclick="goQueue()">去排隊問問店員</button>`;
+}
+
+/* ---------- 線下：自動排隊（卡通門店人龍） ---------- */
+function renderOfflineQueue() {
+  const total = 10;
+  const left = state.queueLeft;
+  const pct = Math.round(((total - left) / total) * 100);
+  app.innerHTML = `
+    <div class="mp-nav">排隊中…</div>
+    <div class="store-cartoon">${queueSceneSVG()}</div>
+    <div class="queue-info">
+      <div class="num">${left}</div>
+      <div class="lab">前方還有 ${left} 位客人</div>
+      <div class="auto-badge"><span class="dot"></span>隊伍自動前進中</div>
+    </div>
+    <div class="progress"><i style="width:${pct}%"></i></div>
+    <div class="you-row"><span>我在隊尾</span></div>
+    <div class="narration" style="margin-top: 16px;">我站到隊尾，隊伍一點一點往前挪。我踮起腳，一直望著店裡的貨架……</div>`;
+}
+
+/* ---------- 線下：撲空結局 ---------- */
+function renderOfflineLose() {
+  app.innerHTML = `
+    <div class="center" style="margin-top: 8px;"><span class="ending-tag lose">壞結局 · 空手而歸</span></div>
+    <div class="mascot">${labubuImg()}</div>
+    <div class="dialog">
+      <div class="who">店員：</div>
+      「不好意思哦，這個系列已經沒有存貨了，<br>目前還在補貨中，下次再來買吧～」
+    </div>
+    <div class="narration">好不容易輪到我，店員卻搖搖頭：這個系列已經沒有存貨，還在補貨中。我只能空手回家，下次再碰運氣了。</div>
+    <button class="btn btn-primary" onclick="goOnlineNotice()">轉去線上小程序試試</button>
+    <button class="btn btn-ghost" onclick="restart()">再玩一次</button>`;
+}
+
+/* ================= 互動動作 ================= */
+function goOnlineNotice() { state.route = 'online-notice'; render(); }
+function goOnlineMP()     { state.route = 'online-mp'; render(); }
+function goOnlineOrder()  { state.route = 'online-order'; render(); }
+function goOfflineStore() { state.route = 'offline-store'; render(); }
+function goMachine()      { state.route = 'offline-machine'; render(); }
+function goInside()       { state.route = 'offline-inside'; render(); }
+
+function goQueue() {
+  state.route = 'offline-queue';
+  render();
+  startQueueTimer();
+}
+
+function startQueueTimer() {
+  stopQueueTimer();
+  if (embedded && embedPaused) return;
+  state.timer = setInterval(() => {
+    state.queueLeft--;
+    if (state.queueLeft <= 0) {
+      stopQueueTimer();
+      state.route = 'offline-lose';
+    }
+    render();
+  }, 1100);
+}
+
+function stopQueueTimer() {
+  if (state.timer) { clearInterval(state.timer); state.timer = null; }
+}
+
+function tryPay() {
+  if (state.retries < 3) {
+    state.modalMsg = FAIL_MSGS[state.retries % FAIL_MSGS.length];
+    state.retries++;
+    state.modalShow = true;
+  } else {
+    state.route = 'online-win';
+  }
+  render();
+}
+
+function dismissModal() { state.modalShow = false; render(); }
+
+function restart() {
+  stopQueueTimer();
+  state.route = 'home';
+  state.retries = 0;
+  state.queueLeft = 10;
+  state.modalShow = false;
+  render();
+}
+
+/* ================= 彩帶 ================= */
+function launchConfetti() {
+  const phone = document.getElementById('phone');
+  const colors = ['#FF4D55', '#FFD6DE', '#BDEBD4', '#FFE9A8', '#CDE7FF'];
+  for (let i = 0; i < 36; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + '%';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDuration = (1.6 + Math.random() * 1.6) + 's';
+    c.style.animationDelay = (Math.random() * 0.4) + 's';
+    phone.appendChild(c);
+    setTimeout(() => c.remove(), 3600);
+  }
+}
+
+if(embedded){
+  addEventListener('message', e=>{
+    if(e.source!==parent || e.origin!==location.origin)return;
+    if(e.data?.type==='shopping-pause'){embedPaused=true;stopQueueTimer();}
+    if(e.data?.type==='shopping-resume'){embedPaused=false;if(state.route==='offline-queue')startQueueTimer();}
+  });
+  addEventListener('keydown', e=>{if(e.key==='Escape'){e.preventDefault();parent.postMessage({type:'shopping-close'},location.origin);}});
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+/* V8.1: integrate article with the original carousel; leave narrow screens in normal document flow. */
+#celebrity-section .celebrity-article{position:absolute;z-index:10;inset:clamp(14px,2.1vh,30px) 5% auto;width:90%;padding:0;background:none;margin:0;min-height:0;pointer-events:auto;will-change:opacity}
+#celebrity-section .celebrity-article .article-column{max-width:none;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr);gap:clamp(24px,4vw,72px);align-items:start;font-size:clamp(14px,1.13vw,18px);line-height:1.65}
+#celebrity-section .celebrity-article h2{font-size:clamp(29px,3.1vw,52px);line-height:1.18;margin:0;text-wrap:balance}
+#celebrity-section .celebrity-article .article-kicker{margin-bottom:8px}
+#celebrity-section .celebrity-article p{margin-bottom:.6em}
+#celebrity-section .celebrity-article-body p:last-child{margin-bottom:0}
+#celebrity-section:has(.celebrity-article) #celebrity-carousel{inset:0;pointer-events:auto}
+#celebrity-section:has(.celebrity-article) .celebrity-controls{bottom:11.5%}
+#celebrity-section:has(.celebrity-article) .celebrity-caption{bottom:2.8%}
+#celebrity-section:has(.celebrity-article) .celebrity-caption p{display:none}
+#celebrity-section:has(.celebrity-article) #celebrity-name{font-size:clamp(28px,4.2vw,64px)}
+#celebrity-section:has(.celebrity-article) #celebrity-count{bottom:2%;font-size:clamp(55px,9vw,145px)}
+/* Buttons and caption are separate even on the compact carousel. */
+#celebrity-section:not(:has(.celebrity-article)) .celebrity-controls{bottom:25%}
+#celebrity-section:not(:has(.celebrity-article)) .celebrity-caption{bottom:5%}
+#celebrity-section:not(:has(.celebrity-article)) .celebrity-caption p{margin-bottom:5px}
+#celebrity-section:not(:has(.celebrity-article)) #celebrity-name{font-size:clamp(32px,5.2vw,78px)}
+/* Shared images use a stable 400px height; the compositor handles scale and translation. */
+.gel-stage .shared-cloud{height:400px;width:333.333px;transform-origin:0 0;will-change:transform,opacity}
+.gel-stage .shared-molly{width:410.24px}
+.gel-stage .shared-cloud figcaption{font-size:24px;line-height:1.15;margin-top:7px}
+.gel-stage .cloud-intro{text-align:center;bottom:4%;max-width:1100px;margin-inline:auto}
+.gel-stage .cloud-intro .annotation{text-align:center}
+.gel-stage .cloud-result{top:35%;bottom:2%;overflow:visible;overscroll-behavior:auto;grid-template-columns:minmax(120px,.64fr) minmax(0,1.6fr);gap:4px 24px;align-content:start}
+.gel-stage .cloud-result .source-figure{position:relative}
+.gel-stage .cloud-result .chart svg{max-height:25vh}
+.gel-stage .cloud-result .chart-table:not([hidden]){position:absolute;top:100%;right:0;left:0;z-index:12;max-height:115px;overflow:auto;background:var(--paper);border:1px solid #b4bcd1;box-shadow:0 3px 12px #24283e22}
+.gel-stage .cloud-result>p{grid-column:1/-1;text-align:center}
+/* Small/short displays use normal scrolling, so no chart or caption is clipped. */
+@media(max-width:780px),(max-height:680px),(prefers-reduced-motion:reduce){
+.gel-runway{height:auto!important}.gel-stage{position:relative!important;top:auto!important;height:auto!important;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:clamp(16px,4vw,48px);overflow:visible}
+.gel-stage .gel-cover,.gel-stage .gel-heading,.gel-stage .cloud-intro,.gel-stage .cloud-result{position:relative!important;inset:auto!important;width:auto!important;transform:none!important;opacity:1!important;visibility:visible!important;grid-column:1/-1;pointer-events:auto!important}
+.gel-stage .gel-cover{max-width:850px}.gel-stage .gel-rings,.gel-stage .gel-labels,.gel-stage .cover-danmaku{display:none}
+.gel-stage .shared-cloud{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;transform:none!important;opacity:1!important;visibility:visible!important}
+.gel-stage .shared-cloud img{height:min(40vh,340px);width:100%}.gel-stage .shared-cloud figcaption{position:relative;top:auto;opacity:1!important;font-size:20px}
+.gel-stage .cloud-result{grid-template-columns:1fr;overflow:visible}.gel-stage .cloud-result .chart svg{max-height:none}.gel-stage .cloud-result .chart-table:not([hidden]){position:static;max-height:220px}
+.gel-stage .cloud-result .cloud-ratio{display:flex;align-items:center;justify-content:center;gap:12px}#bilibili{top:0!important}
+}
+.reading-mode .gel-stage .shared-cloud{height:auto!important;transform:none!important}.reading-mode .gel-stage .cloud-result .chart-table:not([hidden]){position:static;max-height:220px}
+
+.gel-stage .cloud-result .chart-table:not([hidden]){top:auto;bottom:30px}
+
+.gel-stage .shared-cloud figcaption{transform-origin:top center}
+.reading-mode .gel-stage .shared-cloud figcaption{transform:none!important}
+@media(max-width:780px),(max-height:680px),(prefers-reduced-motion:reduce){.gel-stage .shared-cloud figcaption{transform:none!important}}
+
+

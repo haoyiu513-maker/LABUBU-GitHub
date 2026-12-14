@@ -1,0 +1,3 @@
+// Resize only the same-origin Tier List iframe; parent page keeps its regular scroll.
+const frame=document.getElementById('tier-iframe');
+if(frame){window.addEventListener('message',event=>{if(event.source!==frame.contentWindow||!event.data)return;const d=event.data;if(d.type==='labubu-tier-height'&&Number.isFinite(d.height)){const n=Math.max(260,Math.min(5000,Math.ceil(d.height)));if(Math.abs(frame.height-n)>1)frame.height=String(n);}else if(d.type==='labubu-tier-result'){const r=frame.getBoundingClientRect();const y=window.scrollY+r.top+r.height/2-innerHeight/2;window.scrollTo({top:Math.max(0,y),behavior:'auto'});}});}

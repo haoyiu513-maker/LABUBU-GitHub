@@ -1,0 +1,37 @@
+/* V7.8: only Chapter 03 handoff, missing image and closing editorial. */
+#scarcity-limited{padding-top:clamp(32px,4vw,62px);padding-bottom:clamp(36px,5vw,76px)}
+#scarcity-limited .hm-fridge-pair{align-items:end;min-width:0}
+#scarcity-limited .hm-fridge-item{min-width:0}
+#scarcity-limited .hm-fridge-item img{height:clamp(160px,24vw,260px);width:100%;object-fit:contain;object-position:center bottom}
+#scarcity-limited .hm-limited-showcase{grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr)}
+#scarcity-limited .hm-kpi-grid{min-width:0}
+#scarcity-limited .hm-kpi-box{min-width:0}
+#scarcity-limited .hm-kpi-box strong{font-size:clamp(1.2rem,2.1vw,2rem);white-space:nowrap}
+/* An editorial ending, not a black dashboard or a repeated takeaway list. */
+#final-conclusion.insight-end{background:var(--paper);color:var(--ink);padding:clamp(52px,7vw,96px) clamp(22px,6vw,100px) 32px;overflow:hidden}
+#final-conclusion .insight-inner{max-width:1200px;margin:auto}
+.insight-header{max-width:850px;padding-bottom:clamp(24px,4vw,46px)}
+.insight-header h2{font-size:clamp(46px,7.3vw,108px);font-weight:850;line-height:1.05;letter-spacing:-.055em;margin:14px 0 24px;color:var(--ink)}
+.insight-header>p:not(.eyebrow){font-size:clamp(16px,1.65vw,24px);line-height:1.65;max-width:38em;margin:0;color:#41495d}
+.insight-evidence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,4vw,60px);border-top:1px solid #9da6bf;padding:25px 0 clamp(36px,6vw,76px);}
+.insight-evidence article{min-width:0}
+.insight-step{font-family:var(--mono,monospace);font-size:12px;font-weight:700;letter-spacing:.08em;color:#626980}
+.insight-evidence h3{font-size:clamp(28px,4vw,58px);letter-spacing:-.045em;color:var(--lab);line-height:1.15;margin:12px 0 12px;font-weight:850}
+.insight-evidence article:nth-child(2) h3{color:#b92d49}
+.insight-evidence article:nth-child(3) h3{color:#a15c36}
+.insight-evidence p{font-size:clamp(15px,1.25vw,18px);line-height:1.75;margin:0;max-width:30em}
+.insight-finale{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(20px,4vw,60px);align-items:center;background:#e5e8f4;margin:0 calc(-1 * clamp(16px,3.5vw,52px));padding:clamp(28px,5vw,70px) clamp(18px,5vw,70px);overflow:hidden;isolation:isolate;}
+.insight-finale-copy{position:relative;z-index:2;min-width:0}
+.insight-small{color:#626980;font-weight:700;font-size:13px;letter-spacing:.12em;margin:0 0 14px}
+.insight-finale h3{font-size:clamp(46px,6.4vw,90px);font-weight:850;line-height:1.1;letter-spacing:-.055em;margin:0 0 20px;color:var(--ink)}
+.insight-finale-copy>p:not(.insight-small):not(.insight-question){font-size:clamp(15px,1.3vw,20px);line-height:1.8;max-width:34em;margin:0 0 24px}
+.insight-question{font-size:clamp(23px,3vw,42px);line-height:1.4;color:var(--red);font-weight:800;margin:0;letter-spacing:-.02em}
+.insight-toy{position:relative;display:grid;justify-items:center;align-items:center;margin:0;min-width:0;isolation:isolate}
+.insight-toy img{height:clamp(230px,34vw,440px);max-width:100%;width:auto;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 15px 18px #24283e24)}
+.insight-orbit{position:absolute;inset:6% -5% 8%;border:1px solid #a6afd0;border-radius:50%;transform:rotate(-12deg);background:radial-gradient(ellipse at center,#d6d8ee 0%,#e5e8f4 70%);z-index:0}
+.insight-toy figcaption{position:relative;z-index:2;font-size:12px;color:#626980;margin-top:8px}
+.insight-note{font-size:13px;line-height:1.7;color:#626980;margin:22px 0 0;max-width:80ch}
+.insight-transcript{max-width:1200px;margin:0 auto;padding:0 0 12px;border-top:1px solid #c9cdda}
+.insight-transcript .comment-transcript{margin:0;padding:10px 0 0;font-size:13px;line-height:1.6}
+@media(max-width:860px){#scarcity-limited .hm-limited-showcase{grid-template-columns:1fr}.insight-evidence{grid-template-columns:1fr;gap:22px}.insight-evidence article{border-bottom:1px solid #d0d5e0;padding-bottom:18px}.insight-evidence article:last-child{border-bottom:0}.insight-evidence h3{margin:8px 0}.insight-finale{grid-template-columns:1fr;gap:18px;margin:0;padding:25px 20px}.insight-toy img{height:280px}.insight-toy{max-width:280px;margin:auto}.insight-header h2{font-size:clamp(42px,10vw,68px)}}
+@media(max-width:520px){#scarcity-limited .hm-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#scarcity-limited .hm-fridge-pair{gap:8px;padding:10px}#scarcity-limited .hm-fridge-item img{height:170px}}

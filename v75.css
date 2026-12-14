@@ -1,0 +1,16 @@
+/* V7.5: one clipped viewport for the three Lisa panels; no text collisions. */
+html:not(.reading-mode) .celebrity-scroll-stage{top:var(--cine-nav,42px);height:calc(100svh - var(--cine-nav,42px))}
+html:not(.reading-mode) .lisa-content{inset:0 43% 0 0;overflow:hidden;isolation:isolate;contain:paint}
+html:not(.reading-mode) .lisa-panel{box-sizing:border-box;inset:0;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;overflow-x:hidden;overscroll-behavior:auto;scrollbar-width:thin;padding:clamp(16px,3.5vw,58px);background:var(--paper);transition:none;will-change:transform;min-width:0;min-height:0}
+html:not(.reading-mode) .lisa-panel>*{flex-shrink:0;min-width:0}
+html:not(.reading-mode) .lisa-panel .display-cn{font-size:clamp(28px,3.6vw,54px);line-height:1.15;margin:0 0 14px;max-width:none}
+html:not(.reading-mode) .lisa-panel .eyebrow{margin:0 0 10px}
+html:not(.reading-mode) .lisa-panel .chart svg{max-height:clamp(125px,30svh,280px)}
+html:not(.reading-mode) .lisa-panel .source-figure{max-width:100%;overflow-wrap:anywhere}
+html:not(.reading-mode) .lisa-panel .source-figure figcaption{line-height:1.5}
+html:not(.reading-mode) .lisa-panel>p:not(.eyebrow){margin:10px 0 0;font-size:clamp(13px,1.25vw,17px)}
+html:not(.reading-mode) .lisa-panel .zoom-source{width:auto;display:inline-block;margin:4px 0 0}
+html:not(.reading-mode) .lisa-panel .chart-table{max-height:115px}
+html:not(.reading-mode) .lisa-panel .events li:last-child{margin-bottom:0}
+@media(max-height:760px) and (min-width:781px){html:not(.reading-mode) .lisa-panel{padding:18px clamp(18px,3.2vw,52px)}html:not(.reading-mode) .lisa-panel .display-cn{font-size:clamp(25px,3vw,43px);margin-bottom:10px}html:not(.reading-mode) .lisa-panel .chart svg{max-height:26svh}html:not(.reading-mode) .lisa-panel .chart-tools{margin:4px 0}html:not(.reading-mode) .lisa-panel .events li{margin-bottom:12px}}
+@media(max-width:780px){html:not(.reading-mode) .lisa-content{inset:30% 0 0}html:not(.reading-mode) .lisa-panel{padding:10px 18px 18px;justify-content:safe center}html:not(.reading-mode) .lisa-panel .display-cn{font-size:clamp(23px,5.5vw,34px);margin:0 0 9px}html:not(.reading-mode) .lisa-panel .display-cn br{display:none}html:not(.reading-mode) .lisa-panel .eyebrow{font-size:10px;max-width:none;margin-bottom:5px}html:not(.reading-mode) .lisa-panel .chart svg{max-height:24svh}html:not(.reading-mode) .lisa-panel .events li{margin-bottom:10px}html:not(.reading-mode) .lisa-panel .events time{font-size:14px}html:not(.reading-mode) .lisa-panel .events p{font-size:13px;margin:4px 0}html:not(.reading-mode) .lisa-panel .chart-meta{font-size:11px}html:not(.reading-mode) .lisa-panel .chart-tools{margin:4px 0}}

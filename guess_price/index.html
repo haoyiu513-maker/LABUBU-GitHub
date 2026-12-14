@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="點選販賣機內的 Labubu，估計最高二手價格並收集印仔。">
+  <title>猜猜 Labubu 的溢價</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <section class="game" aria-label="Labubu 估價遊戲">
+    <header>
+      <div>
+        <span class="scribble">✦</span>
+        <h1>猜猜 Labubu 的溢價</h1>
+        <p>揀一隻公仔，估吓佢炒到幾高？</p>
+      </div>
+      <div class="header-actions">
+        <span id="score">0 / 5 印仔</span>
+        <button id="restart">重新開始</button>
+      </div>
+    </header>
+
+    <div class="mode">
+      <button id="five" aria-pressed="true">玩 5 款</button>
+      <button id="nine" aria-pressed="false">玩晒 9 款</button>
+      <span>估價誤差 ±10% 可獲印仔</span>
+    </div>
+
+    <div class="layout">
+      <div class="machine-wrap">
+        <div class="machine-stage">
+          <div id="machineCanvas" aria-label="可旋轉的 3D Labubu 販賣機"></div>
+          <div id="slots" class="machine-hotspots" aria-label="直接點選 3D 販賣機公仔位置"></div>
+          <div class="machine-caption">
+            
+            <button id="resetMachine">重設視角</button>
+          </div>
+        </div>
+        <p class="machine-hint">直接撳 3D 販賣機內嘅公仔位置；拖曳空白位置可轉動模型。</p>
+      </div>
+
+      <div class="right">
+       <div class="panel selected">
+  <div class="panel-heading">
+    <div class="title-group">
+      <h2 id="paneltitle">呢隻值幾多？</h2>
+      <span id="round">選擇第一款</span> <!-- 回合數搬咗上嚟 -->
+    </div>
+    <span class="star">✦</span>
+  </div>
+  
+  <div id="viewer" class="viewer" hidden>
+    <div id="canvas"></div>
+    <div class="viewer-controls">
+      <span id="loading">準備 3D 模型…</span>
+      <button id="rotate" aria-pressed="false">自動旋轉</button>
+    </div>
+  </div>
+  
+  <div id="question">
+    <p>撳左邊任何一隻公仔，睇官方原價，再估佢嘅最高二手價。</p>
+  </div>
+  
+  <form id="guessform" hidden>
+    <label for="guess">你估最高二手價（HK$）</label>
+    <!-- 輸入框同掣放喺同一行 -->
+    <div class="input-group-row">
+      <div class="inputrow">
+        <span>$</span>
+        <input id="guess" type="number" min="0" step="0.01" required inputmode="decimal" placeholder="輸入估價" autocomplete="off">
+      </div>
+      <button class="primary small-btn" type="submit">✦ 揭曉</button>
+    </div>
+  </form>
+  
+  <div id="reveal" aria-live="polite"></div>
+</div>
+           
+
+        <div class="panel collection">
+          <div class="panel-heading">
+            <h2>My stamp collection</h2>
+            <span class="star">✦</span>
+          </div>
+          <div id="stamps" aria-label="印花卡"></div>
+          <p>答中一隻，就收藏一個印仔。</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="results" class="results" hidden>
+      <h2>你嘅收藏成績 ✦</h2>
+      <div id="resultbody"></div>
+    </div>
+
+
+    <noscript>請啟用 JavaScript 以遊玩。</noscript>
+  </section>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,422 @@
+/* Hallmark · shape: app screen · theme: storybook toy shop · v2.0.0 */
+/* Hallmark · shape: app screen · theme: storybook toy shop · v2.0.0 */
+:root {
+  --paper: #fcf7ef;
+  --cream: #fffdf6;
+  --ink: #583e3c;
+  --muted: #826b67;
+  --pink: #e6acbd;
+  --pink-dark: #9d4c6c;
+  --pink-edge: #b67e94;
+  --yellow: #f7de9d;
+  --lilac: #d8c7e8;
+  --mint: #c7dfc6;
+  --blue: #c3d7ed;
+  --line: #e4d8cc;
+  --green: #538468;
+  --extra-0: #583e3c30;
+  --extra-1: #a56f6333;
+  --extra-2: #583e3c10;
+  --extra-3: #f4efe9;
+  --extra-4: #d7bab0;
+  --extra-5: #80566a;
+  --extra-6: #f8e9e7;
+  --extra-7: #79505f;
+  --extra-8: #ad9b90;
+  --extra-9: #f7edf0;
+  --extra-10: #b18f91;
+  --extra-11: #d4bfc1;
+  --extra-12: #bf879b;
+  --extra-13: #b69c98;
+  --extra-14: #d8c9bd;
+  --font: 'Nunito', 'Trebuchet MS', 'PingFang HK', sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body { font: 16px/1.5 var(--font); background: var(--paper); color: var(--ink); }
+button, input { font: inherit; }
+
+button {
+  cursor: pointer;
+  border: 2px solid var(--ink);
+  border-radius: 50px 15px 50px 15px / 15px 50px 15px 50px;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 44px;
+  padding: 9px 17px;
+  box-shadow: 3px 3px 0 rgba(88, 62, 60, 0.2);
+  transition: all 0.1s ease;
+}
+button:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px) rotate(-1deg);
+  box-shadow: 5px 5px 0 rgba(88, 62, 60, 0.2);
+}
+button:active {
+  transform: translateY(2px);
+  box-shadow: 1px 1px 0 rgba(88, 62, 60, 0.2);
+}
+button:disabled {
+  cursor: not-allowed;
+  background: var(--cream);
+  color: var(--ink);
+  opacity: 0.6;
+  transform: none;
+}
+button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--pink-dark);
+  outline-offset: 3px;
+}
+
+/* === 強制一版過 Fit Screen 排版 === */
+body {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; 
+}
+
+.game {
+  width: 96vw;
+  max-width: 1200px;
+  height: 96vh; 
+  max-height: 900px;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  padding: 12px 20px;
+  border: 3px solid var(--line);
+  border-radius: 40px 20px 40px 20px / 20px 40px 20px 40px;
+  box-shadow: 0 10px 30px var(--extra-2);
+  background: var(--paper);
+}
+
+header, .header-actions, .mode, .panel-heading, .viewer-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+h1, h2, p { margin: 0; }
+
+h1 { 
+  font-size: 24px; 
+  letter-spacing: .01em; 
+  white-space: nowrap; 
+  display: inline-block;
+}
+h2 { font-size: 22px; text-wrap: balance; }
+header p { color: var(--muted); font-size: 14px; }
+.scribble { float: left; color: var(--pink-dark); font-size: 24px; margin-right: 8px; }
+.header-actions span {
+  padding: 6px 16px;
+  border-radius: 30px;
+  background: var(--yellow);
+  font-weight: 700;
+}
+
+.mode { 
+  justify-content: flex-start; 
+  margin: 8px 0; 
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.mode button { font-size: 14px; min-height: 36px; padding: 4px 12px; }
+.mode button[aria-pressed=true] { background: var(--pink-dark); border-color: var(--ink); color: var(--cream); }
+.mode span { font-size: 13px; color: var(--muted); margin-left: auto; }
+
+.layout { 
+  display: grid; 
+  grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.9fr); 
+  gap: 16px; 
+  flex-grow: 1;
+  min-height: 0; 
+}
+
+/* 左邊販賣機 */
+.machine-wrap {
+  position: relative;
+  background: var(--extra-6);
+  border-radius: 20px;
+  border: 2px solid var(--ink);
+  padding: 10px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 6px 6px 0 rgba(88, 62, 60, 0.15);
+}
+.machine-stage {
+  position: relative;
+  flex-grow: 1;
+  height: auto;
+  min-height: 0;
+  border: 3px solid var(--ink);
+  border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
+  overflow: hidden;
+  background: var(--yellow);
+  box-shadow: inset 0 0 20px rgba(88, 62, 60, 0.1);
+}
+#machineCanvas { position: absolute; inset: 0; }
+#machineCanvas canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+.machine-hotspots { position: absolute; inset: 0; pointer-events: none; }
+.machine-hint { display: none; } 
+
+/* 右邊 Panel */
+.right { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 10px; 
+  height: 100%;
+  min-height: 0;
+}
+.panel {
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  padding: 12px 18px;
+  box-shadow: 5px 5px 0 rgba(88, 62, 60, 0.15);
+  display: flex;
+  flex-direction: column;
+}
+.selected { 
+  flex-grow: 1; 
+  min-height: 0; 
+  overflow-y: hidden; 
+}
+
+/* 回合數移去右上角 */
+.panel-heading { 
+  align-items: flex-start; 
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.panel-heading > div { display: flex; flex-direction: column; }
+.panel-heading #round { 
+  font-size: 12px; 
+  color: var(--pink-dark); 
+  font-weight: 800; 
+  margin-bottom: 2px;
+}
+.panel-heading .star { font-size: 24px; }
+.panel-heading h2 { font-size: 20px; line-height: 1.2; }
+
+#question { margin: 6px 0; }
+#question p { font-size: 14px; color: var(--muted); }
+.retail { font-size: 24px; font-weight: 800; color: var(--ink); }
+
+/* 3D 公仔 Viewer */
+.viewer {
+  height: 180px; 
+  background: var(--lilac);
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  margin: 8px 0;
+  box-shadow: 3px 3px 0 rgba(88, 62, 60, 0.1);
+  flex-shrink: 0;
+}
+.viewer #canvas { position: absolute; inset: 0; }
+.viewer canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+.viewer-controls { position: absolute; bottom: 4px; left: 6px; right: 6px; pointer-events: none; font-size: 11px; }
+.viewer-controls button { pointer-events: auto; font-size: 11px; min-height: 24px; padding: 2px 6px; }
+
+/* ★ 將輸入框同揭曉掣合併做一行 */
+.input-group-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 4px;
+}
+
+.inputrow {
+  display: flex;
+  align-items: center;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 15px 30px 15px 30px / 30px 15px 30px 15px;
+  padding: 2px 10px;
+  font-size: 20px;
+  box-shadow: 3px 3px 0 rgba(88, 62, 60, 0.1);
+  flex-grow: 1; /* 佔據剩餘空間 */
+}
+.inputrow input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 4px;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+/* 隱藏 number input 嘅上下箭嘴 */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}
+input[type=number] { -moz-appearance: textfield; }
+
+/* ★ 縮細版嘅「揭曉價錢」掣 */
+.primary.small-btn {
+  background: var(--pink-dark);
+  color: var(--cream);
+  border-color: var(--ink);
+  font-weight: 800;
+  width: auto; /* 唔霸晒成行 */
+  min-height: 44px; /* 同輸入框一樣高 */
+  padding: 0 16px;
+  font-size: 15px;
+  white-space: nowrap;
+  border-radius: 30px 15px 30px 15px / 15px 30px 15px 30px;
+  flex-shrink: 0; /* 唔畀佢縮 */
+}
+
+.answer { font-size: 26px; font-weight: 900; color: var(--pink-dark); }
+#reveal p { font-size: 13px; line-height: 1.4; color: var(--muted); }
+.good { color: var(--green); }
+.miss { color: var(--pink-dark); }
+
+/* 印仔放大 */
+.collection { flex-shrink: 0; padding: 10px 18px; }
+.collection h2 { font-size: 18px; }
+.collection p { font-size: 12px; margin-top: 6px; }
+#stamps { 
+  display: grid; 
+  grid-template-columns: repeat(5, 1fr); 
+  gap: 8px; 
+  margin-top: 8px; 
+  max-width: 400px; 
+}
+
+.stamp {
+  aspect-ratio: 1;
+  border: 2px dashed var(--extra-14);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--extra-3);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  width: 100%; 
+  max-width: 60px; 
+}
+.stamp.won, .stamp.missed {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+.stamp-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  animation: stampPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.stamp-question {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--extra-8);
+}
+@keyframes stampPop {
+  0% { transform: scale(0) rotate(-15deg); opacity: 0; }
+  70% { transform: scale(1.1) rotate(5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.results {
+  background: var(--cream);
+  border: 3px solid var(--line);
+  border-radius: 50px 15px 50px 15px / 15px 50px 15px 50px;
+  padding: 20px;
+  margin-top: 15px;
+}
+.resultrow {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+footer { font-size: 12px; color: var(--muted); margin: 8px 4px 0; text-align: center; }
+[hidden] { display: none !important; }
+
+/* 撳公仔嘅隱形掣 */
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  width: 54px;
+  height: 54px;
+  min-height: 54px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px dashed transparent;
+  background: transparent;
+  color: transparent;
+  font-size: 0;
+  box-shadow: none;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hotspot:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.8);
+  transform: translate(-50%, -50%) scale(1.15);
+}
+.hotspot.active {
+  background: rgba(83, 132, 104, 0.3);
+  border: 3px solid var(--green);
+}
+.hotspot.done {
+  background: transparent;
+  border-color: transparent;
+}
+.hotspot.done::after {
+  content: '✦';
+  font-size: 24px;
+  color: var(--pink-dark);
+  text-shadow: 2px 2px 0 white;
+  pointer-events: none;
+}
+
+.machine-caption {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 15px 30px 15px 30px / 30px 15px 30px 15px;
+  padding: 2px 4px 2px 10px;
+  font-size: 11px;
+  pointer-events: none;
+}
+.machine-caption button {
+  pointer-events: auto;
+  font-size: 11px;
+  padding: 2px 6px;
+  min-height: 24px;
+  border-radius: 20px;
+}
+
+/* 針對細螢幕調整 */
+@media (max-width: 800px) {
+  body { height: auto; overflow: auto; display: block; }
+  .game { width: 100%; height: auto; max-height: none; border-radius: 0; padding: 10px; }
+  .layout { grid-template-columns: 1fr; }
+  .machine-stage { height: 400px; }
+  .right { height: auto; }
+}

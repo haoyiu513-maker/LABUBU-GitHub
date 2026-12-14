@@ -1,0 +1,10 @@
+{
+  "name": "labubu-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Labubu Tier List 猜猜游戏（单个静态 HTML，无需构建）",
+  "scripts": {
+    "start": "python3 -m http.server 5173",
+    "open": "open labubu-tier-list.html"
+  }
+}

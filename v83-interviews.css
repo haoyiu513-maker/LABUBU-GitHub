@@ -1,0 +1,32 @@
+/* V8.3 — small section-local interview video launchers. */
+.interview-video-entry{display:inline-flex;align-items:center;gap:10px;width:fit-content;max-width:100%;min-width:0;padding:8px 12px 8px 8px;box-sizing:border-box;text-decoration:none!important;color:#24283e!important;border:1px solid #c4c7d4;border-radius:12px;background:#f9f9fc;box-shadow:0 5px 16px #24283e12;transition:transform .22s ease,box-shadow .22s ease;line-height:1.35;text-align:left;vertical-align:middle;}
+.interview-video-entry:hover{transform:translateY(-3px);box-shadow:0 9px 20px #24283e22;}
+.interview-video-entry:focus-visible,.interview-close:focus-visible,.interview-modal-foot a:focus-visible{outline:3px solid #5365b5;outline-offset:3px;}
+.interview-thumb{display:grid;place-items:center;position:relative;isolation:isolate;width:88px;aspect-ratio:16/9;flex:none;background:#25293d;border-radius:7px;overflow:hidden;}
+.interview-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;}
+.interview-thumb img[hidden]{display:none;}
+.interview-play{display:grid;place-items:center;background:#b92d49;color:white;border-radius:50%;height:29px;width:29px;font-size:13px;box-shadow:0 2px 8px #0005;padding-left:2px;box-sizing:border-box;}
+.interview-entry-copy{display:grid;gap:3px;min-width:0;}
+.interview-entry-label{font:650 9px/1.1 monospace;letter-spacing:.1em;color:#697085;}
+.interview-entry-copy strong{font-size:13px;font-weight:750;overflow-wrap:anywhere;}
+.interview-entry-cta{font-size:11px;font-weight:600;color:#5365b5;}
+.street-interview-side{min-width:0;}
+.street-interview-side .interview-video-entry{margin-top:22px;}
+#collector .orbit-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:14px 20px;}
+#collector .orbit-heading-copy{min-width:0;}
+#collector .orbit-attribution{font-size:14px;color:#51596b;margin:8px 0 0;}
+#collector .orbit-heading .interview-video-entry{max-width:275px;align-self:start;}
+#collector .cine-reading .interview-video-entry{margin:0 0 20px;}
+#collector .orbit-heading .interview-video-entry[hidden]{display:none;}
+html.interview-video-open{overflow:hidden;}
+.interview-video-dialog{box-sizing:border-box;width:min(920px,94vw,calc((100dvh - 150px)*16/9 + 32px));max-width:94vw;max-height:92dvh;overflow:auto;padding:0;border:1px solid #bfc5d5;border-radius:15px;background:#f4f5f7;color:#24283e;box-shadow:0 20px 80px #12132355;}
+.interview-video-dialog::backdrop{background:#181b29b8;backdrop-filter:blur(4px);}
+.interview-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;}
+.interview-modal-head h2{font-size:clamp(15px,2.1vw,21px);line-height:1.4;margin:0;}
+.interview-close{font:500 25px/1 system-ui,sans-serif;display:grid;place-items:center;flex:none;width:38px;height:38px;padding:0!important;border:1px solid #c4c7d4!important;border-radius:50%!important;background:#fff!important;color:#24283e!important;cursor:pointer;}
+.interview-video-player{margin:0 14px;background:#161922;aspect-ratio:16/9;overflow:hidden;border-radius:8px;}
+.interview-video-player iframe{display:block;width:100%;height:100%;border:0;}
+.interview-modal-foot{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap;font-size:12px;color:#626980;}
+.interview-modal-foot a{font-weight:700;color:#5365b5;white-space:nowrap;}
+@media(max-width:780px){#collector .orbit-heading{grid-template-columns:1fr;gap:8px;}#collector .orbit-heading .interview-video-entry{padding:5px 8px 5px 5px;max-width:100%;}#collector .orbit-heading .interview-thumb{width:54px;}#collector .orbit-heading .interview-entry-label,#collector .orbit-heading .interview-entry-cta{display:none;}#collector .orbit-heading .interview-entry-copy strong{font-size:12px;}#collector .orbit-attribution{font-size:12px;margin-top:4px;}.street-interview-side .interview-video-entry{margin-top:14px;}.interview-video-dialog{width:94vw;}.interview-video-player{margin:0 8px;}.interview-modal-foot{padding:10px 12px;}}
+@media(prefers-reduced-motion:reduce){.interview-video-entry{transition:none;}.interview-video-entry:hover{transform:none;}}

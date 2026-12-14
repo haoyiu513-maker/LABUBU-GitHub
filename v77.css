@@ -1,0 +1,26 @@
+/* From Uiverse.io by Madflows - https://uiverse.io/Madflows/terrible-catfish-72
+MIT License, Copyright (c) Madflows (Folarin Lawal)
+Compact navigation adaptation; original pink palette and press depth preserved. */
+html{scroll-padding-top:calc(var(--v77-nav-height,54px) + 10px)}
+.story-nav{gap:10px 12px;padding:8px 12px 14px;align-items:center;letter-spacing:0}
+.story-nav a.uiverse-madflows-press{font-size:12px;padding:.52em .82em;line-height:1.25;border:2px solid #b18597;white-space:nowrap;text-decoration:none;color:#382b22;transform-style:preserve-3d}
+.story-nav a.uiverse-madflows-press[aria-current]{color:#772a47;font-weight:800;border:2px solid #9a5874;background:#ffdce5}
+.story-nav a.uiverse-madflows-press:hover{text-decoration:none}
+.story-nav select{width:auto;max-width:260px;min-width:110px;border-radius:999px;padding:6px 12px;background:#ffffff60}
+html body .story-nav button.uiverse-shokat{font-size:12px}
+html body button.uiverse-shokat.zoom-source{display:inline-block;width:auto;max-width:100%;margin:4px 4px 2px 0;font-size:12px}
+html body .chart-tools button.uiverse-shokat{font-size:12px}
+html body button.uiverse-shokat.video-play{position:absolute;left:50%;bottom:42px;transform:translateX(-50%);background:rgba(250,250,255,.88);color:#24283e}
+html body #june-popover button.uiverse-shokat.pop-close{position:absolute;right:8px;top:6px;width:30px;height:30px;min-height:30px;font-size:20px}
+html body .dialog-head button.uiverse-shokat.close-dialog{width:34px;height:34px;min-height:34px}
+html body .dialog-head button.uiverse-shokat.close-dialog>.shokat-label,html body #june-popover button.uiverse-shokat.pop-close>.shokat-label{padding:0}
+html body .celebrity-controls button.uiverse-shokat>.shokat-label{padding:0}
+html body .celebrity-controls button.uiverse-shokat{background:rgba(255,255,255,.45)}
+html body .orbit-controls button.uiverse-shokat>.shokat-label,html body .rev-switch button.uiverse-shokat>.shokat-label{padding:.45em .9em}
+#fan-story .scroll-step .fan-intro{margin:0 0 20px;max-width:30em}
+#fan-story .scroll-step .fan-turn{font:600 clamp(19px,2.1vw,30px)/1.5 'Noto Sans TC','PingFang TC',sans-serif;margin:0 0 18px;color:var(--ink);letter-spacing:-.02em}
+#fan-story .fan-new-quote{color:var(--lab);font-size:clamp(28px,3.4vw,48px)!important;overflow-wrap:anywhere}
+#fan-story .fan-date{margin:14px 0 2px}
+#fan-story .steps{min-width:0}
+@media(max-width:780px){.story-nav{gap:7px 8px;padding:6px 6px 11px}.story-nav a.uiverse-madflows-press{font-size:11px;padding:.43em .6em}.story-nav select{min-width:90px;max-width:42vw;font-size:11px}html body .story-nav button.uiverse-shokat{font-size:11px}#fan-story .fan-new-quote{font-size:clamp(26px,6vw,35px)!important}}
+@media(prefers-reduced-motion:reduce){.story-nav a.uiverse-madflows-press,.story-nav a.uiverse-madflows-press::before{transition:none!important}}

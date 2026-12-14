@@ -1,0 +1,1 @@
+export function evaluate(original,actual,guess){if(![original,actual,guess].every(Number.isFinite)||original<=0||actual<=0||guess<0)throw Error('Invalid price');const error=Math.abs(guess-actual)/actual;return {won:Math.abs(guess-actual)<=actual*.1+1e-8,error,premium:(actual/original-1)*100,difference:actual-original};}

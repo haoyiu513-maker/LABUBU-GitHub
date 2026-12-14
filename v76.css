@@ -1,0 +1,11 @@
+/* V7.6: focused fashion-to-fan handoff; photo caption outside clipping frame. */
+#fashion{padding-bottom:clamp(24px,3.2vw,48px)}
+#fashion .fashion-photo{overflow:visible}
+#fashion .fashion-photo-window{overflow:hidden;position:relative}
+#fashion .fashion-photo figcaption{position:relative;display:block;margin:10px 0 0;line-height:1.5}
+#fashion .fashion-copy .lead{font-size:clamp(19px,1.65vw,25px);line-height:1.75;max-width:31em}
+#fashion .fashion-bridge{font-size:clamp(15px,1.25vw,18px);color:var(--ink);margin:24px 0 0;line-height:1.65}
+#fan-story{padding-top:clamp(24px,3.2vw,48px)}
+#fan-story .fan-visual>.annotation{visibility:hidden}
+#fan-story .fan-second .fan-visual>.annotation,.reading-mode #fan-story .fan-visual>.annotation{visibility:visible}
+@media(max-width:780px){#fashion{padding-bottom:25px}#fan-story{padding-top:25px}#fashion .fashion-bridge{margin-top:16px}}

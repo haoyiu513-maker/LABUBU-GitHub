@@ -1,0 +1,5 @@
+# V7.3 — 3D Character Reversal
+
+Independent revision of V7.2 Orbit. The Great Reversal now uses the original Labubu glTF and the supplied MOLLY.glb in one transparent Three.js scene. Each model is normalized to unit height and anchored at its feet; the existing scroll-driven height targets control the actual 3D scale. Sizes are theatrical, not a linear encoding of the topic indices. Original numerical labels, data table, source charts, year controls, and reduced-motion / reading modes remain. Static previews are shown if WebGL or model loading fails. The original Molly SVG remains only as a fallback. The model is loaded lazily near the section; original GLB is retained without simplifying or changing the material.
+
+Validation: GLB header, embedded images, mesh/accessor structure inspected; JavaScript syntax checked; local HTTP response for GLB returned 200 with model/gltf-binary. Chromium launched but navigation to the local preview returned ERR_BLOCKED_BY_ADMINISTRATOR; visual and interactive verification remain outstanding, including model facing, texture appearance and performance on mobile. Start using npm start or VS Code Live Server.
